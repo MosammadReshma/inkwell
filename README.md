@@ -21,3 +21,10 @@ start - 2hr 1min:
  - made the 'new file' and 'new book' btns responsive
  - added the 'home' option in the nav bar
  - struggled with the layout of the 'home' option in the nav bar
+
+6hr 54mins - 8ht 38mins:
+- made the 'create file' and 'new file' dynamically create a new file in the navigation bar
+- made the 'home' option in the navigation bar responsive
+- made the 'nav-btn' independant
+- styled the 'nav-btn' independantly which cause a layout issue
+-  debugged a lot (menus showing in the wrong time, the tried to fix the hidden 'burger issue' but still didn't suceed in that)
