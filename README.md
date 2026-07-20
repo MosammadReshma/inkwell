@@ -22,9 +22,15 @@ start - 2hr 1min:
  - added the 'home' option in the nav bar
  - struggled with the layout of the 'home' option in the nav bar
 
-6hr 54mins - 8ht 38mins:
+6hr 54mins - 8hr 38mins:
 - made the 'create file' and 'new file' dynamically create a new file in the navigation bar
 - made the 'home' option in the navigation bar responsive
 - made the 'nav-btn' independant
 - styled the 'nav-btn' independantly which cause a layout issue
 -  debugged a lot (menus showing in the wrong time, the tried to fix the hidden 'burger issue' but still didn't suceed in that)
+
+8hr 38mins - 10hr 14sec:
+- finally fixed the navigation bar and burger issue ( I made the toggle work based on the contents that are supposed to hide 'nav-panel' instead of hiding the whole 'nav'itself)
+- - put the 'nav-btn' back inside the navigation block in html (because of the first point ^)
+- styled the layout of home option in navigation bar cuz it was centered rather than being on the left
+- debugged ( the burger was working, but it's background was empty because of the js logic)
