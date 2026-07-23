@@ -34,3 +34,9 @@ start - 2hr 1min:
 - - put the 'nav-btn' back inside the navigation block in html (because of the first point ^)
 - styled the layout of home option in navigation bar cuz it was centered rather than being on the left
 - debugged ( the burger was working, but it's background was empty because of the js logic)
+
+  10hr 14sec - 11hr 15min:
+  - made an array for chapter to create any amount of chs
+  - implemented an indexing system to load and save chapter's progress (note: file and chapters are the same thing on my project, I appologize if I keep mixing between them)
+  - made the chapter btns in the navigation bar clickable
+  - you can now switch between chapters and view where you left off
