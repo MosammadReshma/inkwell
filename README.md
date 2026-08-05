@@ -25,13 +25,13 @@ start - 2hr 1min:
 6hr 54mins - 8hr 38mins:
 - made the 'create file' and 'new file' dynamically create a new file in the navigation bar
 - made the 'home' option in the navigation bar responsive
-- made the 'nav-btn' independant
-- styled the 'nav-btn' independantly which cause a layout issue
+- made the 'nav-btn' independent
+- styled the 'nav-btn' independently which cause a layout issue
 -  debugged a lot (menus showing in the wrong time, the tried to fix the hidden 'burger issue' but still didn't suceed in that)
 
 8hr 38mins - 10hr 14sec:
 - finally fixed the navigation bar and burger issue ( I made the toggle work based on the contents that are supposed to hide 'nav-panel' instead of hiding the whole 'nav'itself)
-- - put the 'nav-btn' back inside the navigation block in html (because of the first point ^)
+-  put the 'nav-btn' back inside the navigation block in html (because of the first point ^)
 - styled the layout of home option in navigation bar cuz it was centered rather than being on the left
 - debugged ( the burger was working, but it's background was empty because of the js logic)
 
@@ -40,3 +40,9 @@ start - 2hr 1min:
   - implemented an indexing system to load and save chapter's progress (note: file and chapters are the same thing on my project, I appologize if I keep mixing between them)
   - made the chapter btns in the navigation bar clickable
   - you can now switch between chapters and view where you left off
+ 
+  11hr 15min - 14hr 12min:
+  - Created a book function that creates a book (the book has the basic features like index, pushing it in an array….)
+  - created a book header that shows in the nav bar so you know on which books your files or folders will be (the dependant files and folders are yet to be worked on)
+  - created a system where a file can be inside a book, but didn’t make a button for it yet, so its just an incomplete function
+  - you can now add a title to the book too
