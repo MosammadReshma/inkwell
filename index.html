@@ -4,41 +4,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inkwell</title>
     <link rel="stylesheet" href="style.css">
     <title>Inkwell</title>
 </head>
-
 <body>
-
-<div id="menu">
-    <button id="add-btn">+</button>
-    <div class="menu-items">
-        <button class="opt" id="book">New Book</button>
-        <button class="opt" id="folder">New Folder</button>
-        <button class="opt" id="file">New chapter</button>
+    <div id="menu">
+        <button id="add-btn">+</button>
+        <div class="menu-items">
+            <button class="opt" id="book">New Book</button>
+            <button class="opt" id="folder">New Folder</button>
+            <button class="opt" id="file">New chapter</button>
+        </div>
+        <div class="pop-up">
+            <input id="book-title" type="text" placeholder="Book title" aria-label="Book title">
+            <button class="create-opt" id="create-btn">Create book</button>
+            <button class="create-opt" id="create-folder">Create folder</button>
+            <button class="create-opt" id="create-file">Create chapter</button>
+        </div>
     </div>
-    <div class="pop-up">
-        <input type="text" placeholder="book-title" class="create" id="book-title">
-        <button class="create" id="create-btn">Create</button>
+
+
+    <div id="home">
+        <h1 id="wlcm">Welcome!</h1>
+        <div class="dashboard">
+         <h2>Books:</h2>
+         <h2>Recents:</h2>
+         <button id="see-all">See all</button>
+        </div>
     </div>
-</div>
 
-<nav id="nav">
-    <button id="nav-btn">☰</button>
-    <div class="book-header"></div>
-    <div id="nav-panel">
-        <button id="home-pg">Home</button>
-        <button id="nav-add">+</button>
+    <div id="writing-area">
+        <input id="title" type="text" placeholder="Title">
+        <textarea id="editor" type="text" placeholder="Start writing here..."></textarea>
     </div>
-</nav>
-<div id="home">
-</div>
 
-<input id="title" type="text">
-<textarea id="editor"></textarea>
 
-<script src="script.js"></script>
-
+    <nav id="nav">
+        <button id="nav-btn">☰</button>
+        <div id="nav-panel">
+            <h2 class="book-header"></h2>
+            <button id="home-pg">Home</button>
+        </div>
+        <button id="nav-add" aria-label="Create new item">+</button>
+    </nav>
+ <script src="script.js"></script>
 </body>
 </html>

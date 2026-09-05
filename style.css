@@ -106,9 +106,9 @@ body {
 /* Writing Space */
 
 #writing-area {
+    display: none;
     width: 100%;
     padding: 20px 30px;
-    display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;

@@ -3,6 +3,7 @@ let options = document.querySelector(".menu-items");//the options that the + sig
 let fileBtn = document.getElementById("file");//creates alone chs
 let editor = document.getElementById("editor");// thetext area
 let title = document.getElementById("title");// title for file,foler, or book
+let writingArea = document.getElementById("writing-area");
 let homePg = document.getElementById("home");//home page
 let menu = document.getElementById("menu");//container fir + btn,options,editor and title
 let navBar = document.getElementById("nav");//container for all the items in nav bar
@@ -21,6 +22,7 @@ let bookTitle = document.getElementById("book-title");//to give book a title
 let currentBook = null;//to keep track of the book user is currently editing
 let bookHeader = document.querySelector(".book-header");// book title that shows in the nav bar
 let folderBtn = document.getElementById("folder");//creates folders
+let createFileBtn = document.getElementById("create-file");
 let currentLocation = "home";//to keep track of where the user is currently located for the + to appear
 let navAdd = document.getElementById("nav-add");// + button inside nav bar
 
@@ -67,11 +69,21 @@ navAdd.addEventListener("click", function() { //hides and shows menu of nav + bt
 fileBtn.addEventListener("click", function() { //creates standalone files
     currentLocation = "standaloneCh";
     showBurger();
+    title.value = "";
+    editor.value = "";
     title.style.display = "block";
     editor.style.display = "block";
+    writingArea.style.display = "flex";
     navBar.style.display = "flex";
     homePg.style.display = "none";
     createNewFile();
+});
+
+
+createFileBtn.addEventListener("click", function() {
+    popUp.style.display = "none";
+    options.style.display = "none";
+    fileBtn.click();
 });
 
 
@@ -86,12 +98,12 @@ function createNewFile () { // Creating a file to managing it in the nav bar and
         content: ""
     };
     storeChapter(chapter);
-    let chapterIndex = chapters.length - 1;
+    let chapterIndex = getCurrentChapters().length - 1;
     let chBtn = document.createElement("button");
     navPanel.append(chBtn);
     chBtn.textContent = chapter.title;
     chBtn.className = "chapter-btn";
-    currentChapter = chapters.length - 1; //shows what ch user is currently editing
+    currentChapter = chapterIndex; //shows what ch user is currently editing
     loadChapter();
 
     chBtn.addEventListener("click", function clickingChs () {
@@ -115,13 +127,16 @@ function storeChapter(chapter) {//stores ch in a book array or ch array
 
 
 homeBtn.addEventListener("click",function() { //switches from editor to home
+    saveChapter();
     burger.style.display = "none";
     title.style.display = "none";
     editor.style.display = "none";
+    writingArea.style.display = "none";
     homePg.style.display = "flex";
     navBar.style.display = "none";
     menu.style.display = "flex";
     popUp.style.display = "none";
+    currentBook = null;
     currentLocation = "home";
 
     if (options.style.display === "none") {
@@ -156,30 +171,39 @@ burger.addEventListener("click", function chapterChange () { //hides and shows b
 
 
 function saveChapter () { //saves the ch progress
-    chapters[currentChapter].title = title.value;
-    chapters[currentChapter].content = editor.value;
+    let currentChapters = getCurrentChapters();
+    if (currentChapter === null || !currentChapters[currentChapter]) return;
+    currentChapters[currentChapter].title = title.value;
+    currentChapters[currentChapter].content = editor.value;
 }
 
 
 function loadChapter () { //loads progress when switching chs
-    title.value = chapters[currentChapter].title;
-    editor.value = chapters[currentChapter].content;
+    let currentChapters = getCurrentChapters();
+    if (currentChapter === null || !currentChapters[currentChapter]) return;
+    title.value = currentChapters[currentChapter].title;
+    editor.value = currentChapters[currentChapter].content;
 }
 
 
 createBtn.addEventListener("click",function openBookEditor () { //gives book a title and opens editor after creating it
     createNewBook();
+    bookTitle.value = "";
     showBurger();
     title.style.display = "block";
     editor.style.display = "block";
+    writingArea.style.display = "flex";
     navBar.style.display = "flex";
     homePg.style.display = "none";
+    popUp.style.display = "none";
+    options.style.display = "none";
 });
 
 
 function createNewBook () { //creates a book 
+    clearChapterButtons();
     let book = {
-        title: bookTitle.value || "Untitled Book " + bookNumber,
+        title: bookTitle.value.trim() || "Untitled Book " + bookNumber,
         chapters: [],
         folders: []
     }
